@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4A0E17">
+    <title>Invitación de Boda - Wendy y José</title>
+
+    <!-- Preload imagen del marco decorativo sección 1 -->
+    <link rel="preload" as="image" href="img/FondoSinFondo.png">
+    <link rel="preload" as="image" href="img/casa-romaGG.png">
+
+
+
+    <!-- Google Fonts: Cormorant Garamond para títulos y cursiva elegante -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-theme="crema">
+
+    <!-- ============================================================
+        PANTALLA DE BIENVENIDA (Splash Screen)
+    ============================================================ -->
+    <div id="splash-screen" role="dialog" aria-modal="true" aria-label="Pantalla de bienvenida">
+        <!-- Partículas decorativas -->
+        <div class="splash-particles" aria-hidden="true">
+            <span class="particle p1">✦</span>
+            <span class="particle p2">✦</span>
+            <span class="particle p3">✧</span>
+            <span class="particle p4">✦</span>
+            <span class="particle p5">✧</span>
+            <span class="particle p6">✦</span>
+        </div>
+
+        <!-- Línea decorativa superior -->
+        <div class="splash-deco-line" aria-hidden="true"></div>
+
+        <!-- Contenido central -->
+        <div class="splash-content">
+            <div class="splash-divider" aria-hidden="true"><span>♦</span></div>
+            <p class="splash-subtitle">¡Estás cordialmente invitado!</p>
+            <div class="splash-divider" aria-hidden="true"><span>♦</span></div>
+
+            <button id="open-invitation-btn" class="btn-open-invitation" aria-label="Abrir invitación de boda">
+                <span class="btn-open-text">Abrir Invitación</span>
+                <span class="btn-open-icon" aria-hidden="true">↓</span>
+            </button>
+        </div>
+
+        <!-- Línea decorativa inferior -->
+        <div class="splash-deco-line" aria-hidden="true"></div>
+    </div>
+
+    <audio id="bg-music" src="/AUD/presli.mp3" loop preload="auto"></audio>
+
+    <button id="music-toggle-btn" class="music-fab" aria-label="Pausar o reproducir música" title="Música">
+        <span id="music-icon">♪</span>
+    </button>
+
+    <main>
+        <!-- Fondo Dinámico -->
+        <div class="dynamic-bg">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+
+        <!-- Textura Mantel de Damasco Dinámico (damask2.png) -->
+        <div class="vintage-overlay" aria-hidden="true"></div>
+        
+        <!-- SECCIÓN 1: PORTADA PRINCIPAL -->
+        <section class="mobile-card-section reveal-section section-portada" data-bg="crema">
+            <div class="section-frame" aria-hidden="true"></div>
+            <div class="section-content-container">
+                <div class="spacer-top"></div>
+                <div class="center-content-flow reveal-content offset-pantalla-1">
+                    <h1 class="main-title-serif">Nuestra Boda</h1>
+                    <div class="names-cursive-main">Wendy &amp; José</div>
+                    <p class="date-serif">24 de Julio del 2027</p>
+
+                    <div class="countdown-container" aria-label="Cuenta regresiva para la boda">
+                        <div class="countdown-box">
+                            <span class="countdown-number" id="cd-dias">--</span>
+                            <span class="countdown-label" aria-hidden="true">Días</span>
+                        </div>
+                        <div class="countdown-box">
+                            <span class="countdown-number" id="cd-horas">--</span>
+                            <span class="countdown-label" aria-hidden="true">Horas</span>
+                        </div>
+                        <div class="countdown-box">
+                            <span class="countdown-number" id="cd-min">--</span>
+                            <span class="countdown-label" aria-hidden="true">Min</span>
+                        </div>
+                    </div>
+
+                    <p class="scroll-instruction">DESLIZA PARA VER MÁS INFO</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: PADRES DE LOS NOVIOS -->
+        <section class="mobile-card-section reveal-section" data-bg="vino">
+            <div class="section-content-container">
+                <div class="spacer-top"></div>
+                <div class="center-content-flow text-area-safe reveal-content offset-pantalla-2">
+                    <h2 class="section-title-elegant">Con la bendición de nuestros amados padres.</h2>
+
+                    <div class="parents-block">
+                        <p class="parents-title">Padres de la Novia</p>
+                        <p class="parents-names">Eleazar Dominguez Espinoza<br>Maria Del Rosario Valencia Jimenez</p>
+                    </div>
+
+                    <div class="parents-block">
+                        <p class="parents-title">Padres del Novio</p>
+                        <p class="parents-names">Luis Mateo Porquillo Pancoatl ✝<br>Maricela Hernandez Ocampo</p>
+                    </div>
+                </div>
+                <div class="spacer-bottom"></div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: UBICACIÓN -->
+        <section class="mobile-card-section reveal-section section-location" data-bg="crema">
+            <div class="section-content-container location-layout-container">
+                <!-- Lámina Vintage Grabado Casa Roma (se revela suavemente) -->
+                <div class="location-plate-wrapper" id="locationPlate">
+                    <img src="img/casa-romaGG.png" alt="Hacienda Casa Roma" class="location-plate-img" loading="lazy">
+                </div>
+
+                <!-- Tarjeta de Información y Botón de Mapa -->
+                <div class="center-content-flow text-area-safe reveal-content offset-pantalla-3 location-card-compact">
+                    <h2 class="section-title-elegant location-title">Ubicación.</h2>
+                    <p class="highlight-text-serif location-venue">Casa Roma</p>
+                    <p class="body-text-elegant location-time">Recepción: 05:00 HRS</p>
+                    <p class="body-text-elegant location-ceremony">Las ceremonias se realizarán en el mismo lugar.</p>
+                    <!-- MEJORA: reemplaza LINK_GOOGLE_MAPS con la URL real de Google Maps -->
+                    <a href="https://maps.app.goo.gl/uB7uayK67L8t1vAC7?g_st=aw" target="_blank" rel="noopener"
+                        class="btn-action-gold location-btn">Ver Ubicación en Mapa</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: CÓDIGO DE VESTIMENTA -->
+        <section class="mobile-card-section reveal-section" data-bg="vino">
+            <div class="section-content-container">
+                <div class="spacer-top"></div>
+                <div class="center-content-flow text-area-safe reveal-content offset-pantalla-4">
+                    <h2 class="section-title-elegant">Código de Vestimenta.</h2>
+                    <p class="dresscode-subtitle">Formal Para jardín</p>
+
+                    <div class="dresscode-photo-frame">
+                        <img src="img/Vestimenta.jpeg" alt="Ejemplo de vestimenta formal" class="dresscode-img"
+                            loading="lazy">
+                    </div>
+
+                    <p class="body-text-elegant dresscode-note"></p>
+                </div>
+                <div class="spacer-bottom"></div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: CIERRE -->
+        <section class="mobile-card-section reveal-section" data-bg="crema">
+            <div class="section-content-container">
+                <div class="spacer-top"></div>
+                <div class="center-content-flow reveal-content offset-pantalla-5">
+                    <div class="names-cursive-end">¡Te esperamos!</div>
+                    <p class="closing-reminder">No olvides confirmar tu asistencia con anticipación.</p>
+
+                    <div class="interaction-buttons-group">
+                        <div class="gift-registry-dropdown">
+                            <button type="button" class="btn-interaction button-vino btn-registry-toggle" id="btnRegistryToggle" aria-expanded="false" aria-controls="registryOptions">
+                                <span>Mesa de Regalos</span>
+                                <span class="dropdown-arrow" aria-hidden="true">▾</span>
+                            </button>
+                            <div class="registry-options-collapse" id="registryOptions">
+                                <!-- Reemplaza LINK_LIVERPOOL con el link real de Liverpool -->
+                                <a href="https://mesaderegalos.liverpool.com.mx/milistaderegalos/60067616" target="_blank" rel="noopener" class="btn-registry-option">
+                                    <span class="registry-option-icon"></span>
+                                    <span>Liverpool</span>
+                                </a>
+                                <!-- Reemplaza LINK_AMAZON con el link real de Amazon -->
+                                <a href="https://www.amazon.com.mx/wedding/guest-view/1SJFO3505UYCJ" target="_blank" rel="noopener" class="btn-registry-option">
+                                    <span class="registry-option-icon"></span>
+                                    <span>Amazon</span>
+                                </a>
+                            </div>
+                            <p class="closing-reminder">o monetario.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="spacer-bottom"></div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        /* =====================================================
+            MÚSICA DE FONDO Y SPLASH SCREEN
+        ===================================================== */
+        var splash = document.getElementById('splash-screen');
+        var openBtn = document.getElementById('open-invitation-btn');
+        var bgMusic = document.getElementById('bg-music');
+        var musicBtn = document.getElementById('music-toggle-btn');
+        var musicIcon = document.getElementById('music-icon');
+        var userPausedMusic = false;
+
+        bgMusic.volume = 0.65; // Volumen agradable (65%)
+
+        function startMusic() {
+            if (!bgMusic || userPausedMusic) return;
+            musicBtn.classList.add('is-visible');
+
+            var playPromise = bgMusic.play();
+            if (playPromise !== undefined) {
+                playPromise.then(function () {
+                    musicBtn.classList.add('is-playing');
+                    musicBtn.classList.remove('is-paused');
+                    musicIcon.textContent = '♪';
+                }).catch(function () {
+                    // Si el navegador bloqueó el autoplay tras recargar, arranca al primer toque
+                    musicBtn.classList.add('is-paused');
+                    musicIcon.textContent = '✕';
+                    document.addEventListener('touchstart', unlockOnFirstTouch, { once: true });
+                    document.addEventListener('click', unlockOnFirstTouch, { once: true });
+                });
+            }
+        }
+
+        function unlockOnFirstTouch() {
+            if (!userPausedMusic && bgMusic.paused) {
+                startMusic();
+            }
+        }
+
+        // Control manual del botón flotante
+        musicBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (bgMusic.paused) {
+                userPausedMusic = false;
+                startMusic();
+            } else {
+                userPausedMusic = true;
+                bgMusic.pause();
+                musicBtn.classList.remove('is-playing');
+                musicBtn.classList.add('is-paused');
+                musicIcon.textContent = '✕';
+            }
+        });
+
+        // Pausar si el usuario cambia de pestaña o minimiza el navegador; reanudar al volver
+        document.addEventListener('visibilitychange', function () {
+            if (document.hidden) {
+                if (!bgMusic.paused) bgMusic.pause();
+            } else if (!userPausedMusic && splash.style.display === 'none') {
+                startMusic();
+            }
+        });
+
+        // Verificar si la pantalla de bienvenida ya se mostró en esta sesión
+        if (sessionStorage.getItem('splashShown') === 'true') {
+            splash.style.display = 'none';
+            document.documentElement.style.overflow = '';
+            initAnimations();
+            startMusic();
+        } else {
+            document.documentElement.style.overflow = 'hidden';
+
+            openBtn.addEventListener('click', function () {
+                // Inicia la música inmediatamente al tocar el botón (gesture requerido por móviles)
+                startMusic();
+
+                splash.classList.add('splash-closing');
+
+                setTimeout(function () {
+                    splash.style.display = 'none';
+                    splash.setAttribute('aria-hidden', 'true');
+                    document.documentElement.style.overflow = '';
+                    sessionStorage.setItem('splashShown', 'true');
+
+                    initAnimations();
+
+                    var main = document.querySelector('main');
+                    if (main) main.focus();
+                }, 900);
+            });
+        }
+
+        /* =====================================================
+            COUNTDOWN — Cuenta regresiva al 24 de julio de 2027
+        ===================================================== */
+        function padTwo(n) {
+            return String(n).padStart(2, '0');
+        }
+
+        function updateCountdown() {
+            var boda = new Date('2027-07-24T18:00:00');
+            var ahora = new Date();
+            var diff = boda - ahora;
+
+            if (diff <= 0) {
+                document.getElementById('cd-dias').textContent = '00';
+                document.getElementById('cd-horas').textContent = '00';
+                document.getElementById('cd-min').textContent = '00';
+                return;
+            }
+
+            var dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+            var horas = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var min = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+            document.getElementById('cd-dias').textContent = padTwo(dias);
+            document.getElementById('cd-horas').textContent = padTwo(horas);
+            document.getElementById('cd-min').textContent = padTwo(min);
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 60000);
+
+        /* =====================================================
+            CAMBIO DE FONDO DINÁMICO AL HACER SCROLL
+        ===================================================== */
+        var bgObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    var theme = entry.target.getAttribute('data-bg');
+                    document.body.setAttribute('data-theme', theme);
+                }
+            });
+        }, { threshold: 0.5 }); // Cambia cuando el 50% de la sección es visible
+
+        document.querySelectorAll('.mobile-card-section').forEach(function (section) {
+            bgObserver.observe(section);
+        });
+
+        /* =====================================================
+            ANIMACIÓN DE ENTRADA — IntersectionObserver
+            (respeta prefers-reduced-motion)
+        ===================================================== */
+        function initAnimations() {
+            var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (!prefersReduced) {
+                var observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            var content = entry.target.querySelector('.reveal-content');
+                            if (content) {
+                                content.classList.add('visible');
+                            }
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.7 });
+
+                document.querySelectorAll('.reveal-section').forEach(function (section) {
+                    observer.observe(section);
+                });
+            } else {
+                document.querySelectorAll('.reveal-content').forEach(function (el) {
+                    el.classList.add('visible');
+                });
+            }
+
+
+            // Iniciar observador de revelado suave para foto Casa Roma (Sección 3)
+            initLocationPhotoObserver();
+
+            // Iniciar interacción del dropdown de mesa de regalos (Sección 5)
+            initRegistryDropdown();
+        }
+
+        /* =====================================================
+            MESA DE REGALOS (SECCIÓN 5) — Despliegue Liverpool / Amazon
+        ===================================================== */
+        function initRegistryDropdown() {
+            var toggleBtn = document.getElementById('btnRegistryToggle');
+            var options = document.getElementById('registryOptions');
+            if (!toggleBtn || !options) return;
+
+            toggleBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                var isOpen = toggleBtn.classList.toggle('active');
+                options.classList.toggle('is-open', isOpen);
+                toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+
+            // Cerrar al hacer clic fuera si está abierto
+            document.addEventListener('click', function (e) {
+                if (!toggleBtn.contains(e.target) && !options.contains(e.target)) {
+                    toggleBtn.classList.remove('active');
+                    options.classList.remove('is-open');
+                    toggleBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
+        
+
+        /* =====================================================
+            LÁMINA CASA ROMA (SECCIÓN 3) — Revelado Suave
+        ===================================================== */
+        function initLocationPhotoObserver() {
+            var sec3 = document.querySelector('.section-location');
+            var plate = document.querySelector('.location-plate-wrapper');
+            if (!sec3 || !plate) return;
+
+            var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (prefersReduced) {
+                plate.classList.add('plate-revealed');
+                return;
+            }
+
+            var photoObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        plate.classList.add('plate-revealed');
+                    } else {
+                        plate.classList.remove('plate-revealed');
+                    }
+                });
+            }, { threshold: 0.25 });
+
+            photoObserver.observe(sec3);
+        }
+    </script>
+</body>
+
+</html>
