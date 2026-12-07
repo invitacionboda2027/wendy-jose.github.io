@@ -28,7 +28,7 @@
     <!-- ============================================================
         PANTALLA DE BIENVENIDA (Splash Screen)
     ============================================================ -->
-    <div id="splash-screen" role="dialog" aria-modal="true" aria-label="Pantalla de bienvenida">
+    <div id="splash-screen" role="dialog" aria-modal="true" aria-label="Pantalla de bienvenida" tabindex="-1">
         <!-- Partículas decorativas -->
         <div class="splash-particles" aria-hidden="true">
             <span class="particle p1">✦</span>
@@ -58,13 +58,13 @@
         <div class="splash-deco-line" aria-hidden="true"></div>
     </div>
 
-    <audio id="bg-music" src="/AUD/presli.mp3" loop preload="auto"></audio>
+    <audio id="bg-music" src="AUD/presli.mp3" loop preload="auto"></audio>
 
-    <button id="music-toggle-btn" class="music-fab" aria-label="Pausar o reproducir música" title="Música">
+    <button id="music-toggle-btn" class="music-fab" aria-label="Pausar o reproducir música" title="Música" inert aria-hidden="true">
         <span id="music-icon">♪</span>
     </button>
 
-    <main>
+    <main tabindex="-1" inert aria-hidden="true">
         <!-- Fondo Dinámico -->
         <div class="dynamic-bg">
             <div class="shape shape-1"></div>
@@ -120,7 +120,7 @@
 
                     <div class="parents-block">
                         <p class="parents-title">Padres del Novio</p>
-                        <p class="parents-names">Luis Mateo Porquillo Pancoatl ✝<br>Maricela Hernandez Ocampo</p>
+                        <p class="parents-names">Luis Mateo Porquillo Pancoatl <svg class="cross-symbol" viewBox="0 0 24 24" role="img" aria-label="cruz" focusable="false"><path d="M10.4 2h3.2v6.4H20v3.2h-6.4V22h-3.2v-10.4H4V8.4h6.4z" /></svg><br>Maricela Hernandez Ocampo</p>
                     </div>
                 </div>
                 <div class="spacer-bottom"></div>
@@ -211,9 +211,41 @@
         var bgMusic = document.getElementById('bg-music');
         var musicBtn = document.getElementById('music-toggle-btn');
         var musicIcon = document.getElementById('music-icon');
+        var mainContent = document.querySelector('main');
         var userPausedMusic = false;
 
+        // Safari en modo privado puede lanzar excepciones al usar sessionStorage
+        function getSplashShown() {
+            try {
+                return sessionStorage.getItem('splashShown') === 'true';
+            } catch (error) {
+                return false;
+            }
+        }
+
+        function markSplashShown() {
+            try {
+                sessionStorage.setItem('splashShown', 'true');
+            } catch (error) {
+                // Se ignora: el splash simplemente se volverá a mostrar
+            }
+        }
+
         bgMusic.volume = 0.65; // Volumen agradable (65%)
+
+        // Mientras el diálogo esté abierto, el fondo no es enfocable ni anunciado
+        function setBackgroundInert(isInert) {
+            [mainContent, musicBtn].forEach(function (element) {
+                if (!element) return;
+                if (isInert) {
+                    element.setAttribute('inert', '');
+                    element.setAttribute('aria-hidden', 'true');
+                } else {
+                    element.removeAttribute('inert');
+                    element.removeAttribute('aria-hidden');
+                }
+            });
+        }
 
         function startMusic() {
             if (!bgMusic || userPausedMusic) return;
@@ -266,13 +298,23 @@
         });
 
         // Verificar si la pantalla de bienvenida ya se mostró en esta sesión
-        if (sessionStorage.getItem('splashShown') === 'true') {
+        if (getSplashShown()) {
             splash.style.display = 'none';
+            splash.setAttribute('aria-hidden', 'true');
             document.documentElement.style.overflow = '';
+            setBackgroundInert(false);
             initAnimations();
             startMusic();
         } else {
             document.documentElement.style.overflow = 'hidden';
+            splash.focus({ preventScroll: true });
+
+            // Tab permanece dentro del diálogo mientras esté abierto
+            document.addEventListener('keydown', function (e) {
+                if (splash.style.display === 'none' || e.key !== 'Tab') return;
+                e.preventDefault();
+                openBtn.focus({ preventScroll: true });
+            });
 
             openBtn.addEventListener('click', function () {
                 // Inicia la música inmediatamente al tocar el botón (gesture requerido por móviles)
@@ -284,12 +326,12 @@
                     splash.style.display = 'none';
                     splash.setAttribute('aria-hidden', 'true');
                     document.documentElement.style.overflow = '';
-                    sessionStorage.setItem('splashShown', 'true');
+                    markSplashShown();
+                    setBackgroundInert(false);
 
                     initAnimations();
 
-                    var main = document.querySelector('main');
-                    if (main) main.focus();
+                    if (mainContent) mainContent.focus({ preventScroll: true });
                 }, 900);
             });
         }
@@ -328,54 +370,76 @@
         /* =====================================================
             CAMBIO DE FONDO DINÁMICO AL HACER SCROLL
         ===================================================== */
-        var bgObserver = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    var theme = entry.target.getAttribute('data-bg');
-                    document.body.setAttribute('data-theme', theme);
-                }
-            });
-        }, { threshold: 0.5 }); // Cambia cuando el 50% de la sección es visible
+        if ('IntersectionObserver' in window) {
+            var bgObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        var theme = entry.target.getAttribute('data-bg');
+                        document.body.setAttribute('data-theme', theme);
+                    }
+                });
+            }, { rootMargin: '-50% 0px -50% 0px', threshold: 0 }); // Solo cambia la sección que cruza el centro del viewport
 
-        document.querySelectorAll('.mobile-card-section').forEach(function (section) {
-            bgObserver.observe(section);
-        });
+            document.querySelectorAll('.mobile-card-section').forEach(function (section) {
+                bgObserver.observe(section);
+            });
+        }
 
         /* =====================================================
             ANIMACIÓN DE ENTRADA — IntersectionObserver
             (respeta prefers-reduced-motion)
         ===================================================== */
         function initAnimations() {
-            var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            try {
+                var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                var hasObserver = 'IntersectionObserver' in window;
 
-            if (!prefersReduced) {
-                var observer = new IntersectionObserver(function (entries) {
-                    entries.forEach(function (entry) {
-                        if (entry.isIntersecting) {
-                            var content = entry.target.querySelector('.reveal-content');
-                            if (content) {
-                                content.classList.add('visible');
+                if (!prefersReduced && hasObserver) {
+                    var observer = new IntersectionObserver(function (entries) {
+                        entries.forEach(function (entry) {
+                            if (entry.isIntersecting) {
+                                var content = entry.target.querySelector('.reveal-content');
+                                if (content) {
+                                    content.classList.add('visible');
+                                }
+                                observer.unobserve(entry.target);
                             }
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.7 });
+                        });
+                    }, { threshold: 0.7 });
 
-                document.querySelectorAll('.reveal-section').forEach(function (section) {
-                    observer.observe(section);
-                });
-            } else {
+                    document.querySelectorAll('.reveal-section').forEach(function (section) {
+                        // Marca lo que ya está en pantalla para evitar un parpadeo al activar las reglas
+                        var rect = section.getBoundingClientRect();
+                        var visibleHeight = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
+                        if (rect.height > 0 && visibleHeight / rect.height >= 0.7) {
+                            var content = section.querySelector('.reveal-content');
+                            if (content) content.classList.add('visible');
+                        }
+                        observer.observe(section);
+                    });
+
+                    // Las reglas que ocultan el contenido solo se activan cuando el observador ya funciona
+                    document.documentElement.classList.add('anim-ready');
+                } else {
+                    document.querySelectorAll('.reveal-content').forEach(function (el) {
+                        el.classList.add('visible');
+                    });
+                }
+
+                // Iniciar observador de revelado suave para foto Casa Roma (Sección 3)
+                initLocationPhotoObserver();
+
+                // Iniciar interacción del dropdown de mesa de regalos (Sección 5)
+                initRegistryDropdown();
+            } catch (error) {
+                // Ante cualquier error, el contenido se muestra igualmente
+                document.documentElement.classList.remove('anim-ready');
                 document.querySelectorAll('.reveal-content').forEach(function (el) {
                     el.classList.add('visible');
                 });
+                var plateOnError = document.querySelector('.location-plate-wrapper');
+                if (plateOnError) plateOnError.classList.add('plate-revealed');
             }
-
-
-            // Iniciar observador de revelado suave para foto Casa Roma (Sección 3)
-            initLocationPhotoObserver();
-
-            // Iniciar interacción del dropdown de mesa de regalos (Sección 5)
-            initRegistryDropdown();
         }
 
         /* =====================================================
@@ -414,9 +478,16 @@
             if (!sec3 || !plate) return;
 
             var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (prefersReduced) {
+            if (prefersReduced || !('IntersectionObserver' in window)) {
                 plate.classList.add('plate-revealed');
                 return;
+            }
+
+            // Si la sección ya está en pantalla, se marca antes de activar las reglas de animación
+            var rect = sec3.getBoundingClientRect();
+            var visibleHeight = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
+            if (rect.height > 0 && visibleHeight / rect.height >= 0.25) {
+                plate.classList.add('plate-revealed');
             }
 
             var photoObserver = new IntersectionObserver(function (entries) {
