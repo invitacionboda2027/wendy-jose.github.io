@@ -7,6 +7,7 @@
     inset: 0;
     z-index: 9999;
     width: 100%;
+    height: 100vh;
     height: 100dvh;
     display: flex;
     flex-direction: column;
@@ -314,6 +315,7 @@ body {
 .mobile-card-section {
     position: relative;
     width: 100%;
+    height: 100vh;
     height: 100svh;
     display: flex;
     justify-content: center;
@@ -351,7 +353,23 @@ body {
     opacity: 1;
 }
 
+/* ==========================================================================
+    AJUSTES iOS / WEBKIT
+    WebKit calcula border-image-slice en porcentajes de forma distinta a Blink:
+    se usan slices en píxeles y un ancho explícito para que el marco se vea.
+   ========================================================================== */
+@supports (-webkit-touch-callout: none) {
+    .section-frame {
+        height: 85vh;
+        height: 85dvh;
 
+        border-width: 30vh 13.5vw 9vh 13.5vw;
+        -webkit-border-image: url('img/FondoSinFondo.png') 445 132 127 132 / 30vh 13.5vw 9vh 13.5vw stretch;
+        border-image-slice: 445 132 127 132;
+        border-image-width: 30vh 13.5vw 9vh 13.5vw;
+        border-image-width: 30dvh 13.5vw 9dvh 13.5vw;
+    }
+}
 
 /* ==========================================================================
     SECCIÓN 3: UBICACIÓN Y GRABADO CASA ROMA (OPTIMIZADO PARA CELULARES)
@@ -365,6 +383,7 @@ body {
     align-items: center;
     gap: 16px;
     padding: 16px 12px !important;
+    height: 100vh;
     height: 100svh;
     box-sizing: border-box;
 }
@@ -376,11 +395,15 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    opacity: 0;
-    transform: translateY(-16px) scale(0.96);
     filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
     will-change: opacity, transform;
     transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Estado inicial oculto solo cuando el JS puede animar el revelado */
+.anim-ready .location-plate-wrapper {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.96);
 }
 
 /* Estado revelado al llegar a la sección */
@@ -445,6 +468,55 @@ body {
 
 /* Ajustes para celulares de pantalla más pequeña (altura < 700px o modo compacto) */
 @media (max-height: 700px) {
+    /* Secciones 2, 4 y 5: tarjetas más compactas en pantallas bajas */
+    .mobile-card-section:not(.section-location):not(.section-portada) .center-content-flow {
+        padding: 40px 18px !important;
+        min-height: unset !important;
+    }
+
+    .mobile-card-section:not(.section-location) .section-title-elegant {
+        font-size: 1.45rem !important;
+        margin-bottom: 14px !important;
+    }
+
+    .parents-block {
+        margin-bottom: 12px;
+    }
+
+    .parents-names {
+        font-size: 1.1rem;
+        line-height: 1.35;
+    }
+
+    .dresscode-subtitle {
+        margin-bottom: 8px;
+    }
+
+    .dresscode-photo-frame {
+        width: 150px;
+        height: 205px;
+        margin: 16px auto 10px;
+    }
+
+    .names-cursive-end {
+        font-size: 2.6rem !important;
+    }
+
+    .closing-reminder {
+        margin: 8px auto 10px;
+        font-size: 0.9rem;
+    }
+
+    .btn-interaction {
+        margin-top: 6px;
+        min-height: 46px;
+    }
+
+    .registry-options-collapse.is-open {
+        max-height: 140px;
+        margin-top: 8px;
+    }
+
     .section-location .section-content-container {
         gap: 10px;
         padding: 10px 10px !important;
@@ -493,6 +565,7 @@ body {
     width: 100% !important;
     max-width: 100% !important;
     height: 100% !important;
+    height: 100vh !important;
     height: 100svh !important;
     max-height: none !important;
     min-height: unset;
@@ -521,6 +594,23 @@ body {
     .section-portada .scroll-instruction {
         margin-top: 18px;
         font-size: 0.65rem;
+    }
+}
+
+/* Pantallas muy bajas: permite desplazarse si una sección supera el viewport */
+@media (max-height: 600px) {
+    html {
+        scroll-snap-type: y proximity;
+    }
+
+    .mobile-card-section:not(.section-location):not(.section-portada) .center-content-flow {
+        padding: 28px 14px !important;
+    }
+
+    .dresscode-photo-frame {
+        width: 130px;
+        height: 178px;
+        margin: 12px auto 8px;
     }
 }
 
@@ -716,6 +806,7 @@ body[data-theme="vino"] .vintage-overlay {
 .section-portada .section-content-container {
     max-width: 100% !important;
     width: 100%;
+    height: 100vh;
     height: 100svh;
     padding: 0 !important;
     position: relative;
@@ -729,6 +820,7 @@ body[data-theme="vino"] .vintage-overlay {
     width: 100% !important;
     max-width: 100% !important;
     height: 100% !important;
+    height: 100vh !important;
     height: 100svh !important;
     max-height: none !important;
     min-height: unset;
@@ -803,12 +895,16 @@ body[data-theme="vino"] .vintage-overlay {
 }
 
 .reveal-content>* {
-    opacity: 0;
-    transform: translateY(20px);
     transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.reveal-content.visible>* {
+/* Estado inicial oculto solo cuando el JS puede revelarlo */
+.anim-ready .reveal-content>* {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.anim-ready .reveal-content.visible>* {
     opacity: 1;
     transform: translateY(0);
 }
@@ -1071,6 +1167,16 @@ body[data-theme="vino"] .vintage-overlay {
     font-style: italic;
     font-weight: 600;
     text-align: center;
+}
+
+/* Cruz en SVG para que se vea igual en iOS y Android */
+.cross-symbol {
+    display: inline-block;
+    width: 0.78em;
+    height: 0.78em;
+    margin-left: 0.06em;
+    fill: currentColor;
+    vertical-align: -0.06em;
 }
 
 /* ==========================================================================
@@ -1411,6 +1517,12 @@ body[data-theme="vino"] .vintage-overlay {
         opacity: 1;
         transform: none;
         transition: none;
+    }
+
+    .anim-ready .reveal-content>* {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
     }
 
     .section-frame {
